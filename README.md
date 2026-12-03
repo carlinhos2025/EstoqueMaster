@@ -192,6 +192,6 @@ Cada produto possui:
 - Preço
 - Quantidade em estoque
 
-## Desenvolvedor
+## Desenvolvedores
 
 Samuel Ribeiro, Carlos Renan.
