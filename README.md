@@ -1,21 +1,20 @@
-
 # EstoqueMaster
 
-Sistema de controle de estoque desenvolvido em Node.js e Express.
+Sistema de controle de estoque desenvolvido em Node.js, utilizando Express para criação de uma API e armazenamento dos produtos em arquivo JSON.
 
 ## Funcionalidades
 
 - Cadastrar produtos
-- Listar produtos
-- Atualizar produtos
+- Listar produtos cadastrados
+- Atualizar informações dos produtos
 - Excluir produtos
-- Registrar entrada de produtos
-- Registrar saída de produtos
+- Registrar entrada de produtos no estoque
+- Registrar saída de produtos no estoque
 - Consultar produtos com estoque baixo
-- Armazenar produtos em arquivo JSON
+- Armazenar os produtos em arquivo JSON
 - Gerar IDs curtos e únicos para os produtos
 
-## Tecnologias
+## Tecnologias utilizadas
 
 - Node.js
 - JavaScript
@@ -30,20 +29,32 @@ Sistema de controle de estoque desenvolvido em Node.js e Express.
 EstoqueMaster/
 ├── data/
 │   └── produtos.json
+├── node_modules/
 ├── routes/
 │   ├── index.js
 │   └── produtos.js
 ├── services/
 │   └── estoque.js
-├── public/
-│   └── index.html
 ├── index.js
 ├── menu.js
+├── package-lock.json
 ├── package.json
 └── README.md
 ```
 
 ## Instalação
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/samuelribeiro-oi/EstoqueMaster.git
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd EstoqueMaster
+```
 
 Instale as dependências:
 
@@ -53,13 +64,13 @@ npm install
 
 ## Execução
 
-Iniciar a API:
+Para iniciar o servidor da API:
 
 ```bash
 npm run dev
 ```
 
-Iniciar o menu pelo terminal:
+Para iniciar o sistema pelo terminal:
 
 ```bash
 npm run menu
@@ -69,22 +80,26 @@ npm run menu
 
 | Método | Rota | Descrição |
 |---|---|---|
-| GET | / | Página inicial |
-| GET | /api/produtos | Listar produtos |
-| POST | /api/produtos | Cadastrar produto |
-| PUT | /api/produtos/:id | Atualizar produto |
-| DELETE | /api/produtos/:id | Excluir produto |
-| POST | /api/produtos/:id/entrada | Registrar entrada |
-| POST | /api/produtos/:id/saida | Registrar saída |
-| GET | /api/estoque-baixo | Consultar estoque baixo |
+| GET | / | Página inicial da API |
+| GET | /api/produtos | Lista todos os produtos |
+| POST | /api/produtos | Cadastra um novo produto |
+| PUT | /api/produtos/:id | Atualiza um produto |
+| DELETE | /api/produtos/:id | Exclui um produto |
+| POST | /api/produtos/:id/entrada | Registra entrada no estoque |
+| POST | /api/produtos/:id/saida | Registra saída do estoque |
+| GET | /api/estoque-baixo | Lista produtos com estoque baixo |
 
-## Exemplo de cadastro
+## Exemplos de requisições
+
+### Cadastrar produto
 
 Método: POST
 
 Rota:
 
-`/api/produtos`
+```text
+/api/produtos
+```
 
 JSON:
 
@@ -96,12 +111,88 @@ JSON:
 }
 ```
 
-## Armazenamento
+### Atualizar produto
 
-Os dados dos produtos são armazenados no arquivo:
+Método: PUT
 
-`data/produtos.json`
+Rota:
 
-## Autor
+```text
+/api/produtos/1
+```
 
-Projeto acadêmico de desenvolvimento backend.
+JSON:
+
+```json
+{
+    "nome": "Teclado Gamer",
+    "preco": 200,
+    "quantidade": 30
+}
+```
+
+### Excluir produto
+
+Método: DELETE
+
+Rota:
+
+```text
+/api/produtos/1
+```
+
+### Registrar entrada
+
+Método: POST
+
+Rota:
+
+```text
+/api/produtos/1/entrada
+```
+
+JSON:
+
+```json
+{
+    "quantidade": 10
+}
+```
+
+### Registrar saída
+
+Método: POST
+
+Rota:
+
+```text
+/api/produtos/1/saida
+```
+
+JSON:
+
+```json
+{
+    "quantidade": 5
+}
+```
+
+## Armazenamento de dados
+
+Os produtos são armazenados no arquivo:
+
+```text
+data/produtos.json
+```
+
+Cada produto possui:
+
+- ID
+- Nome
+- Preço
+- Quantidade em estoque
+
+## Desenvolvedor
+
+Samuel Ribeiro, Carlos Renan.
+```
