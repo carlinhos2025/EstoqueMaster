@@ -1,0 +1,25 @@
+{
+  "name": "estoquemaster",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carlinhos2025/EstoqueMaster.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/carlinhos2025/EstoqueMaster/issues"
+  },
+  "homepage": "https://github.com/carlinhos2025/EstoqueMaster#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "prompt-sync": "^4.2.0"
+  }
+}
