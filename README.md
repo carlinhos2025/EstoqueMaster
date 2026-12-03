@@ -195,4 +195,3 @@ Cada produto possui:
 ## Desenvolvedor
 
 Samuel Ribeiro, Carlos Renan.
-```
